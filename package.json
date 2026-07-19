@@ -16,9 +16,7 @@
     "typecheck": "bun run --workspaces --if-present typecheck"
   },
   "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
+    "@types/bun": "latest",
     "typescript": "^5"
   }
 }

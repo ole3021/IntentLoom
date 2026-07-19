@@ -1,0 +1,36 @@
+{
+  "name": "@intentloom/skills",
+  "version": "0.1.0-alpha.0",
+  "description": "The official IntentLoom skills distribution.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./manifest.json": "./dist/manifest.json",
+    "./skills/*": "./dist/skills/*"
+  },
+  "scripts": {
+    "build": "bun ./scripts/build.ts",
+    "check": "bun run typecheck && bun test && bun run build",
+    "test": "bun test",
+    "typecheck": "bun run tsc --project tsconfig.json --noEmit",
+    "prepack": "bun run check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ole3021/IntentLoom.git",
+    "directory": "deliveries/skills"
+  },
+  "homepage": "https://github.com/ole3021/IntentLoom#readme",
+  "bugs": {
+    "url": "https://github.com/ole3021/IntentLoom/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
