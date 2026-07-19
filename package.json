@@ -3,6 +3,18 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "workspaces": [
+    "deliveries/*",
+    "contexts/*",
+    "packages/*",
+    "platform/*",
+    "tooling/*"
+  ],
+  "scripts": {
+    "check": "bun run --workspaces --if-present check",
+    "test": "bun run --workspaces --if-present test",
+    "typecheck": "bun run --workspaces --if-present typecheck"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
