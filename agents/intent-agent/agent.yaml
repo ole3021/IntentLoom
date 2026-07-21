@@ -1,0 +1,30 @@
+apiVersion: intentloom.dev/v1
+kind: Agent
+metadata:
+  name: intent-agent
+  version: 1.0.0
+  description: Understand user requests and coordinate their transformation into confirmed Intent Specifications.
+role:
+  identity: identity.md
+instructions:
+  - instructions.md
+constraints:
+  - ../shared/constraints/core.md
+  - constraints.md
+examples:
+  - examples.md
+knowledge:
+  - ../shared/glossary/intentloom.md
+capabilities:
+  - intent.capture
+  - intent.clarify
+  - intent.normalize
+  - intent.validate
+skills:
+  - intent-capture
+artifacts:
+  consumes:
+    - user-intent
+  produces:
+    - intent-specification
+    - validation-result

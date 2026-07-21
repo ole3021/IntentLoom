@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Delivery RED"
+  short_description: "Create tests and capture valid failing evidence"
+  default_prompt: "Use $intent-delivery-red to establish RED for the supplied Test Specification."

@@ -1,0 +1,22 @@
+{
+  "name": "@intentloom/runtime",
+  "version": "0.1.0-alpha.0",
+  "description": "Artifact and workflow runtime for IntentLoom.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./agents": "./src/agents/index.ts",
+    "./artifacts": "./src/artifacts/index.ts",
+    "./workflows": "./src/workflows/index.ts"
+  },
+  "scripts": {
+    "check": "bun run typecheck && bun test",
+    "test": "bun test",
+    "typecheck": "bun run tsc --project tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  }
+}

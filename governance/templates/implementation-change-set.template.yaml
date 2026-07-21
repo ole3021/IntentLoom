@@ -1,0 +1,46 @@
+# Implementation records only changes authorized by the Technical Specification,
+# Delivery Plan, Test Specification, and current RED Evidence.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-implementation-change-set-id
+  type: implementation-change-set
+  version: 1
+  status: draft
+sections:
+  requirement:
+    - id: requirement-001
+      text: 在这里填写本 Change Set 实现的 Requirement 或 Use Case。
+      attributes:
+        sourceStatementIds: [use-case-001, scenario-001]
+
+  change:
+    - id: change-001
+      text: 在这里填写已完成的最小实现变更及原因。
+      attributes:
+        sourceStatementIds: [step-001, red-evidence-001]
+
+  file:
+    - id: file-001
+      text: 在这里填写新增、修改或删除的文件。
+      attributes:
+        path: replace-with-repository-relative-path
+        operation: replace-with-created-modified-or-deleted
+
+  contract:
+    - id: contract-001
+      text: 在这里填写受影响的 Contract；没有 Contract 变化时删除整个 contract section。
+      attributes:
+        sourceStatementIds: [contract-001]
+
+  test:
+    - id: test-001
+      text: 在这里填写随实现新增或修改的测试文件及场景。
+      attributes:
+        sourceStatementIds: [scenario-001]
+
+  decision:
+    - id: decision-001
+      text: 在这里填写实施期间需要记录的设计偏差或决定；没有时删除整个 decision section。
+      attributes:
+        decisionRefs: [replace-with-decision-ref]

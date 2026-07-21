@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Delivery Refactor"
+  short_description: "Refactor verified code without changing behavior"
+  default_prompt: "Use $intent-delivery-refactor to improve the GREEN implementation while preserving behavior."

@@ -1,0 +1,58 @@
+# Governance produces the final audit decision after checking the Deployable
+# Application, Trace, Evidence, policy compliance, and authorized waivers.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-delivery-record-id
+  type: delivery-record
+  version: 1
+  status: draft
+sections:
+  decision:
+    - id: decision-001
+      text: 在这里填写接受或拒绝本次 Delivery 的结论和理由。
+      attributes:
+        outcome: replace-with-accepted-or-rejected
+
+  specification:
+    - id: specification-001
+      text: 在这里填写本次 Delivery 固定使用的 Intent、Business 和 Technical Specification revision。
+      attributes:
+        artifactRefs: [replace-with-specification-ref]
+
+  implementation:
+    - id: implementation-001
+      text: 在这里填写被审计的 Context Implementation。
+      attributes:
+        artifactRefs: [replace-with-context-implementation-ref]
+
+  application:
+    - id: application-001
+      text: 在这里填写被审计的 Deployable Application。
+      attributes:
+        artifactRef: replace-with-deployable-application-ref
+
+  decision-record:
+    - id: decision-record-001
+      text: 在这里填写本次 Delivery 关联或更新的 ADR、RFC 及其他长期决定；没有时删除整个 decision-record section。
+      attributes:
+        decisionRefs: [replace-with-adr-or-rfc-ref]
+
+  trace:
+    - id: trace-001
+      text: 在这里填写通过完整性检查的 Trace Artifact。
+      attributes:
+        artifactRef: replace-with-trace-ref
+
+  evidence:
+    - id: evidence-001
+      text: 在这里填写支持最终决定的 Evidence Artifact。
+      attributes:
+        artifactRefs: [replace-with-evidence-ref]
+
+  auditor:
+    - id: auditor-001
+      text: 在这里填写独立执行最终审计的 Auditor。
+      attributes:
+        agentId: auditor
+        recordedAt: replace-with-iso-8601-timestamp

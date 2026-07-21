@@ -1,0 +1,43 @@
+# Evidence records an observable action and immutable result. It must be
+# reproducible or independently reviewable and must never fabricate missing data.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-evidence-id
+  type: evidence
+  version: 1
+  status: draft
+sections:
+  subject:
+    - id: subject-001
+      text: 在这里填写被验证的 Artifact、Requirement、Implementation、Test 或 Gate。
+      attributes:
+        subjectRefs: [replace-with-subject-ref]
+
+  action:
+    - id: action-001
+      text: 在这里填写执行的命令、审查、确认或观察。
+      attributes:
+        kind: replace-with-command-review-confirmation-or-observation
+        performedBy: replace-with-human-agent-system-or-tool-id
+        recordedAt: replace-with-iso-8601-timestamp
+
+  environment:
+    - id: environment-001
+      text: 在这里填写影响结果复现的 Runtime、平台、依赖和配置。
+
+  result:
+    - id: result-001
+      text: 在这里填写观察结果及其结论。
+      attributes:
+        outcome: replace-with-passed-failed-or-inconclusive
+        exitCode: replace-with-exit-code-or-null
+        digest: replace-with-result-digest
+
+  attachment:
+    - id: attachment-001
+      text: 在这里填写日志、报告、截图或其他证据材料；没有附件时删除整个 attachment section。
+      attributes:
+        locator: replace-with-resource-locator
+        mediaType: replace-with-media-type
+        digest: replace-with-resource-digest

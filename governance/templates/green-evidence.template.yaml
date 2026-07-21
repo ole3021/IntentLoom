@@ -1,0 +1,39 @@
+# GREEN proves that target tests and required regressions pass after
+# implementation. Record exact commands and immutable result digests.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-green-evidence-id
+  type: green-evidence
+  version: 1
+  status: draft
+sections:
+  subject:
+    - id: subject-001
+      text: 在这里填写被验证的 Test Specification 和 Change Set。
+      attributes:
+        sourceStatementIds: [scenario-001, change-001]
+
+  command:
+    - id: command-001
+      text: 在这里填写目标测试、回归、类型检查或构建命令。
+      attributes:
+        workingDirectory: replace-with-working-directory
+
+  result:
+    - id: result-001
+      text: 在这里填写命令结果及通过、失败或无法判断的原因。
+      attributes:
+        outcome: replace-with-passed-failed-or-inconclusive
+        exitCode: replace-with-exit-code
+        digest: replace-with-output-digest
+
+  regression:
+    - id: regression-001
+      text: 在这里填写执行的回归范围和结果。
+      attributes:
+        sourceStatementIds: [coverage-001]
+
+  environment:
+    - id: environment-001
+      text: 在这里填写影响结果复现的 Runtime、平台和依赖信息。

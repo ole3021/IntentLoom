@@ -1,0 +1,48 @@
+# Validation evaluates the complete Delivery lineage against architecture,
+# workflow, traceability, naming, tests, and the confirmed specifications.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-validation-result-id
+  type: validation-result
+  version: 1
+  status: draft
+sections:
+  input:
+    - id: input-001
+      text: 在这里填写本次 Validation 使用的固定 Artifact revision 引用。
+      attributes:
+        artifactRefs: [replace-with-artifact-ref]
+
+  check:
+    - id: check-001
+      text: 在这里填写执行的 Gate、Policy 或一致性检查。
+      attributes:
+        policyRefs: [replace-with-policy-ref]
+        gateRef: replace-with-gate-ref
+
+  finding:
+    - id: finding-001
+      text: 在这里填写发现的问题及严重级别；没有 Finding 时删除整个 finding section。
+      attributes:
+        severity: replace-with-error-warning-or-info
+        targetRefs: [replace-with-target-ref]
+
+  evidence:
+    - id: evidence-001
+      text: 在这里填写支持 Validation 结论的 Evidence 引用。
+      attributes:
+        evidenceRefs: [replace-with-evidence-ref]
+
+  waiver:
+    - id: waiver-001
+      text: 在这里填写获授权的豁免及批准人；没有豁免时删除整个 waiver section。
+      attributes:
+        approver: replace-with-authorized-approver
+        expiresAt: replace-with-iso-8601-timestamp
+
+  result:
+    - id: result-001
+      text: 在这里填写 Validation 的最终结论和理由。
+      attributes:
+        outcome: replace-with-passed-failed-or-waived

@@ -27,24 +27,13 @@ Context 边界、业务术语、规则所有权和最终领域模型必须由人
 
 ### 每个事实只有一个权威所有者
 
-IntentLoom 不通过复制更多规格说明解决上下文问题。每项事实只有一个权威位置，其他工件使用稳定引用建立关系：
+IntentLoom 不通过复制更多规格说明解决上下文问题。每项事实只有一个权威位置，其他 Artifact 和文件通过稳定 ID、Revision 与 Digest 建立关系。具体保存位置见下文“IntentLoom 会保存什么”。
 
-| 事实 | 权威所有者 |
-| --- | --- |
-| 用户目标、Feature 特有规则和业务结果 | Business Feature |
-| 跨 Feature 的业务术语和领域不变量 | Context |
-| 语义边界与 Context 协作关系 | Context Map |
-| 渠道特定的交互与呈现 | Experience Surface |
-| HTTP、Event、CLI、MCP 等协议 | Delivery Contract |
-| 设计选择及其原因 | Decision |
-| 工件、测试与实现之间的关系 | Trace Map |
-
-### Context、体验与交付是不同维度
+### Context、App 与 Contract 是不同维度
 
 - **Context** 按业务语义、规则和决定的所有权划分，不等于服务、包或部署单元。
-- **Experience Surface** 描述用户通过 Web、Mobile 或运营后台等界面如何体验一个 Business Feature，不得重新定义公共业务规则。
-- **Delivery Unit** 是可以独立运行、部署、安装或分发的单元，例如 Web App、API、Worker、CLI 或 MCP Server。
-- **Delivery Contract** 描述 Delivery Unit 如何向调用方提供能力，不是业务能力本身。
+- **App** 是可独立运行、安装或分发的入口，例如 Web Console、API、Worker、CLI 或 Skills Package；它组装能力但不重新定义业务规则。
+- **Contract** 描述 App 或 Context 如何向调用方提供能力，不是业务能力本身。
 
 ### 架构服务于语义，而不是目录形式
 
@@ -54,72 +43,76 @@ IntentLoom 使用 DDD、Hexagonal Architecture 和 Ports/Adapters 的核心价�
 
 验收失败应能追溯到具体 Feature、Rule、Scenario 和可观察结果。实现不能为了通过测试而删除场景、弱化断言或偷偷改变业务语义；如果业务答案发生变化，应先修改并确认权威意图。
 
-## 三个治理平面
+## IntentLoom 会保存什么
+
+IntentLoom 不依赖聊天记录保存项目上下文。需求、设计、实现和验证结果都会形成可引用的 Artifact 或项目文件。
+
+| 内容 | 用途 | 保存位置 |
+| --- | --- | --- |
+| 用户原始表达与明确技术偏好 | 保留用户实际提出的目标、约束、附件和偏好 | `.intentloom/artifacts/user-intent/<artifact-id>/r<revision>.json` |
+| 业务目标、规则、范围和验收结果 | 说明系统在业务上必须实现什么 | `contexts/<context>/specs/<capability>/business-specification.md` |
+| 业务术语、不变量和模型所有权 | 说明业务概念的含义以及由哪个 Context 负责 | `contexts/<context>/README.md`、`contexts/<context>/glossary.md` 和 `contexts/<context>/src/domain/` |
+| API、Event、CLI、MCP 和 Port 契约 | 说明 Context 或 App 如何向外提供能力 | `contexts/<context>/contracts/` |
+| 领域与技术设计 | 说明业务需求如何映射到领域模型、架构和技术实现 | `contexts/<context>/specs/<capability>/technical-specification/` |
+| 长期设计决定及原因 | 记录为什么选择某种架构、边界或兼容策略 | `governance/adrs/` 或 `contexts/<context>/decisions/` |
+| Requirement、实现、测试和证据之间的关系 | 支持从需求追踪到代码，也支持从代码反查原始需求 | `.intentloom/trace/`；正式交付后归档到 `governance/delivery-records/` |
+
+其中：
+
+- `.intentloom/` 保存一次工作流运行产生的 Artifact、状态和证据，通常不提交 Git。
+- `contexts/` 保存已经确认、需要随项目长期维护的业务与技术基线。
+- `governance/` 保存项目规则、设计决定和正式交付记录。
+- `<context>`、`<capability>`、`<artifact-id>` 等名称是实际项目值的占位符。
+
+## 如何使用 IntentLoom
+
+使用者不需要手动选择 Agent 或逐个调用 Skill。所有请求都从 Intent Agent 进入，再由 Workflow 路由到负责当前阶段的 Agent Package。IntentLoom 会根据当前 Artifact 和 Workflow 状态决定下一步，并在需要业务判断时请求确认。
+
+一次完整交付通常包括：
+
+| 阶段 | 你需要做什么 | IntentLoom 会做什么 | 产生的结果 |
+| --- | --- | --- | --- |
+| 1. 描述目标 | 用自然语言说明目标、约束、已有文件和技术偏好 | 保存原始输入并识别缺失信息 | User Intent |
+| 2. 确认需求表达 | 回答会影响范围或验收结果的问题 | 将自然语言整理为完整、无歧义的需求 | Intent Specification |
+| 3. 确认业务规则 | 确认业务目标、范围、规则和验收标准 | 形成不包含领域模型和技术方案的业务规格 | Business Specification |
+| 4. 审查技术设计 | 确认 Context 边界、关键设计和技术选择 | 生成领域设计与技术设计，但不写代码 | Technical Specification |
+| 5. 执行交付 | 决定是否开始实现，必要时处理设计变更 | 编写测试、实现功能、重构并验证 | Context Implementation |
+| 6. 验证应用 | 检查应用是否符合预期 | 组装 Context、构建并验证可运行应用 | Deployable Application |
+| 7. 接受交付 | 查看最终结果或处理未通过项 | 审计 Trace、Evidence、ADR、RFC 和所有 Gate | Delivery Record |
+
+如果某个阶段发现信息不足、设计冲突或验证失败，Workflow 会暂停或返回允许的阶段，不会通过修改需求、弱化测试或覆盖历史 Artifact 来继续推进。
+
+## Delivery 阶段如何工作
+
+技术设计确认后，IntentLoom 会进入一个可验证、可回滚的交付流程：
+
+1. **Planning**：把 Technical Specification 拆成最小、可验证的实现计划。
+2. **Test Design**：为每个 Business Requirement 设计对应的测试场景。
+3. **RED**：先运行测试并证明它因为目标行为尚未实现而失败。
+4. **Implementation**：只实现当前计划范围内的功能。
+5. **GREEN**：运行目标测试及必要回归，证明实现满足规格。
+6. **Refactor**：在行为保持不变的前提下改善代码结构。
+7. **Validation**：检查规格、实现、测试、Contract、Trace 和 Evidence 是否一致。
+
+使用者通常不需要逐步操作这些内部阶段，但可以查看每一步产生的 Artifact 和 Evidence，也可以在需要人工判断时暂停、确认或要求修改。
+
+最终 Trace 会建立以下双向关系：
 
 ```text
-Intent Plane
-├── Business Features
-├── Contexts 与 Domain Design Projections
-├── Experience Surfaces
-├── Delivery Contracts
-└── Decisions 与 Trace Maps
-
-Runtime Plane
-├── Context 实现
-├── Delivery Units
-├── Platform 能力
-└── 分层测试
-
-Governance Plane
-├── AI Skills 与工作流
-├── 结构和依赖检查
-├── 追溯完整性检查
-└── Drift 检测与演进工具
+User Intent
+↕
+Business Requirement
+↕
+Use Case / Port
+↕
+Implementation
+↕
+Test
+↕
+Evidence
 ```
 
-Bun Workspace 用于组织、构建和验证代码包；它不是领域边界，也不是业务语义的所有者。
-
-## 工作流
-
-```mermaid
-flowchart TD
-    A(["人描述 Business Feature"])
-    B["AI 提取目标、规则、结果和实例"]
-    C["AI 检查现有术语、规则和 Context"]
-    D{"是否存在歧义、冲突或缺失？"}
-    E["AI 提出 Open Questions 和候选方案"]
-    F(["人补充并确认业务答案"])
-    G["AI 提出 Context 与领域设计建议"]
-    H(["人确认术语、所有权、边界和渠道差异"])
-    I["生成受治理的设计、体验与契约投影"]
-    J["生成 Context、Experience 和 Contract 测试"]
-    K["实现最小 Vertical Slice"]
-    L["运行验收、回归、类型与边界检查"]
-    M["维护 Feature → Projection → Test → Implementation 追溯"]
-
-    A --> B --> C --> D
-    D -- 是 --> E --> F --> B
-    D -- 否 --> G --> H --> I --> J --> K --> L --> M
-
-    classDef human fill:#fff2cc,stroke:#b8860b,color:#332600,stroke-width:2px;
-    classDef ai fill:#d9eaff,stroke:#3266a8,color:#102a43,stroke-width:2px;
-    classDef decision fill:#f3e5f5,stroke:#7b1fa2,color:#311b45,stroke-width:2px;
-
-    class A,F,H human;
-    class B,C,E,G,I,J,K,L,M ai;
-    class D decision;
-```
-
-当同一个 Business Feature 面向多个渠道时，公共业务规则只定义一次：
-
-```text
-Business Feature：用户认证
-├── Experience Surface：Customer Web 登录体验
-├── Experience Surface：Customer Mobile 登录体验
-└── Delivery Contract：Authentication HTTP Contract
-```
-
-如果渠道差异会改变业务规则或业务结果，它必须回到 Business Feature 或所属 Context 由人确认；如果差异只是交互、呈现、协议或设备能力，则属于 Experience Surface 或 Delivery Contract。
+因此，既可以从一项业务需求找到对应实现和测试，也可以从一处代码变更反查它来自哪个需求、设计决定和用户输入。
 
 ## IntentLoom 不是什么
 
@@ -141,8 +134,9 @@ IntentLoom 连接并治理三个相互关联的领域：
 
 项目正在确定以下 V1 基线：
 
-- Intent Plane 的目录和工件格式；
-- Business Feature、Context、Experience Surface 与 Delivery Unit 的精确边界；
+- Agent、Skill、Workflow 与 Governance 四层架构；
+- 经过 Schema 校验的 Artifact 格式与运行时存储；
+- App、Context、Runtime Component 与可复用 Package 的精确边界；
 - Bun Workspace 的代码组织和依赖方向；
 - Feature、Rule、Scenario、Contract、Test 与 Implementation 的稳定标识和追溯格式；
-- IntentLoom Skills、CLI、Doctor 和演进工作流。
+- IntentLoom Skills、CLI、Governance Gate 和生命周期 Workflow。

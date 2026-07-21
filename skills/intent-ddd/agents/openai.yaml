@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent DDD"
+  short_description: "Design DDD and technology specifications without code"
+  default_prompt: "Use $intent-ddd to transform the Business Specification into a Technical Specification."

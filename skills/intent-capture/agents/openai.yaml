@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Capture"
+  short_description: "Normalize user intent into a traceable specification"
+  default_prompt: "Use $intent-capture to transform the supplied User Intent into an Intent Specification."

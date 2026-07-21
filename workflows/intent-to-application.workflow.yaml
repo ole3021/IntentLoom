@@ -1,0 +1,103 @@
+apiVersion: intentloom.dev/v1
+kind: Workflow
+metadata:
+  name: intent-to-application
+  version: 1.0.0
+  description: Execute the CORE lifecycle from a User Intent to a governed Deployable Application and Delivery Record.
+spec:
+  inputs:
+    userIntent:
+      artifact: user-intent
+      required: true
+  outputs:
+    deployableApplication:
+      artifact: deployable-application
+    deliveryRecord:
+      artifact: delivery-record
+  stages:
+    - id: intent-capture
+      name: Intent Capture
+      agent: intent-agent
+      consumes:
+        userIntent:
+          from: workflow.inputs.userIntent
+      produces:
+        intentSpecification:
+          artifact: intent-specification
+      next: business-design
+
+    - id: business-design
+      name: Business Design
+      agent: design-agent
+      consumes:
+        intentSpecification:
+          from: stages.intent-capture.outputs.intentSpecification
+      produces:
+        businessSpecification:
+          artifact: business-specification
+      next: technical-design
+
+    - id: technical-design
+      name: Technical Design
+      agent: design-agent
+      consumes:
+        businessSpecification:
+          from: stages.business-design.outputs.businessSpecification
+        # Preserve the user's declared technical preferences from Intent Capture.
+        intentSpecification:
+          from: stages.intent-capture.outputs.intentSpecification
+      produces:
+        technicalSpecification:
+          artifact: technical-specification
+      next: delivery
+
+    # delivery-agent executes the detailed delivery.workflow.yaml lifecycle.
+    - id: delivery
+      name: Delivery
+      agent: delivery-agent
+      consumes:
+        technicalSpecification:
+          from: stages.technical-design.outputs.technicalSpecification
+      produces:
+        contextImplementation:
+          artifact: context-implementation
+        trace:
+          artifact: trace
+        evidence:
+          artifact: evidence
+      next: assembly
+
+    - id: assembly
+      name: Assembly
+      agent: delivery-agent
+      consumes:
+        contextImplementation:
+          from: stages.delivery.outputs.contextImplementation
+      produces:
+        deployableApplication:
+          artifact: deployable-application
+      next: governance
+
+    - id: governance
+      name: Governance
+      agent: auditor-agent
+      consumes:
+        deployableApplication:
+          from: stages.assembly.outputs.deployableApplication
+        trace:
+          from: stages.delivery.outputs.trace
+        evidence:
+          from: stages.delivery.outputs.evidence
+      produces:
+        deliveryRecord:
+          artifact: delivery-record
+      next: completed
+
+  terminalStates:
+    - id: completed
+      type: success
+      outputs:
+        deployableApplication:
+          from: stages.assembly.outputs.deployableApplication
+        deliveryRecord:
+          from: stages.governance.outputs.deliveryRecord

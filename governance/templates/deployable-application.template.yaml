@@ -1,0 +1,45 @@
+# Assembly produces a runnable application from validated Context
+# Implementations. Record the assembled projection and verification, not copied
+# source code or secrets.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-deployable-application-id
+  type: deployable-application
+  version: 1
+  status: draft
+sections:
+  application:
+    - id: application-001
+      text: 在这里填写可运行、安装或分发的 Application 及用途。
+      attributes:
+        sourceArtifactRefs: [replace-with-context-implementation-ref]
+
+  component:
+    - id: component-001
+      text: 在这里填写组装进 Application 的 Context、Package 或 Runtime Component。
+      attributes:
+        sourceArtifactRefs: [replace-with-context-implementation-ref]
+
+  entrypoint:
+    - id: entrypoint-001
+      text: 在这里填写 Web、API、Worker、CLI 或其他运行入口。
+      attributes:
+        commandOrLocator: replace-with-entrypoint
+
+  configuration:
+    - id: configuration-001
+      text: 在这里填写运行所需的非敏感配置和外部依赖；没有配置时删除整个 configuration section。
+
+  package:
+    - id: package-001
+      text: 在这里填写构建、安装或发布产物。
+      attributes:
+        locator: replace-with-package-locator
+        digest: replace-with-package-digest
+
+  verification:
+    - id: verification-001
+      text: 在这里填写构建、启动和最小运行验证结果。
+      attributes:
+        evidenceRefs: [replace-with-evidence-ref]

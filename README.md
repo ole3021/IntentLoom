@@ -27,24 +27,13 @@ Context boundaries, business terminology, rule ownership, and the final domain m
 
 ### Every fact has one authoritative owner
 
-IntentLoom does not address lost context by duplicating more specifications. Every fact has one authoritative location, while other artifacts establish relationships through stable references:
+IntentLoom does not address lost context by duplicating more specifications. Every fact has one authoritative location, while other Artifacts and files establish relationships through stable IDs, revisions, and digests. See “What IntentLoom Keeps” below for the corresponding locations.
 
-| Fact | Authoritative owner |
-| --- | --- |
-| User goals, Feature-specific rules, and business outcomes | Business Feature |
-| Business terminology and domain invariants shared across Features | Context |
-| Semantic boundaries and relationships between Contexts | Context Map |
-| Channel-specific interaction and presentation | Experience Surface |
-| HTTP, Event, CLI, MCP, and other protocols | Delivery Contract |
-| Design choices and their rationale | Decision |
-| Relationships between artifacts, tests, and implementation | Trace Map |
-
-### Context, experience, and delivery are different dimensions
+### Context, application, and contract are different dimensions
 
 - A **Context** is divided by ownership of business semantics, rules, and decisions. It is not the same as a service, package, or deployment unit.
-- An **Experience Surface** describes how users experience a Business Feature through Web, Mobile, an operations console, or another interface. It must not redefine shared business rules.
-- A **Delivery Unit** is something that can be independently run, deployed, installed, or distributed, such as a Web App, API, Worker, CLI, or MCP Server.
-- A **Delivery Contract** describes how a Delivery Unit exposes a capability to a consumer. It is not the business capability itself.
+- An **App** is an independently runnable, installable, or distributable entry point such as a Web console, API, Worker, CLI, or Skills package. It assembles capabilities without redefining business rules.
+- A **Contract** describes how an App or Context exposes a capability to a consumer. It is not the business capability itself.
 
 ### Architecture serves semantics, not directory form
 
@@ -54,72 +43,76 @@ IntentLoom applies the core values of DDD, Hexagonal Architecture, and Ports/Ada
 
 An acceptance failure should be traceable to a specific Feature, Rule, Scenario, and observable outcome. An implementation must not delete scenarios, weaken assertions, or silently change business semantics just to make tests pass. When the business answer changes, the authoritative intent must be updated and confirmed first.
 
-## Three Governance Planes
+## What IntentLoom Keeps
+
+IntentLoom does not rely on chat history to preserve project context. Requirements, designs, implementations, and verification results become referenceable Artifacts or project files.
+
+| Information | Purpose | Location |
+| --- | --- | --- |
+| Original user expression and declared technical preferences | Preserve the goals, constraints, attachments, and preferences actually provided by the user | `.intentloom/artifacts/user-intent/<artifact-id>/r<revision>.json` |
+| Business goals, rules, scope, and acceptance outcomes | Describe what the system must accomplish for the business | `contexts/<context>/specs/<capability>/business-specification.md` |
+| Business terminology, invariants, and model ownership | Define business concepts and identify the Context that owns them | `contexts/<context>/README.md`, `contexts/<context>/glossary.md`, and `contexts/<context>/src/domain/` |
+| API, Event, CLI, MCP, and Port contracts | Describe how a Context or App exposes capabilities | `contexts/<context>/contracts/` |
+| Domain and technology design | Map business requirements to domain models, architecture, and technical implementation | `contexts/<context>/specs/<capability>/technical-specification/` |
+| Long-lived design decisions and rationale | Record why an architecture, boundary, or compatibility strategy was chosen | `governance/adrs/` or `contexts/<context>/decisions/` |
+| Relationships between requirements, implementation, tests, and evidence | Trace a requirement to code or trace a code change back to its original requirement | `.intentloom/trace/`; archived in `governance/delivery-records/` after formal delivery |
+
+In these paths:
+
+- `.intentloom/` stores the Artifacts, state, and evidence produced by a workflow run and is normally not committed to Git.
+- `contexts/` stores confirmed business and technical baselines that should evolve with the project.
+- `governance/` stores project policies, design decisions, and formal delivery records.
+- Names such as `<context>`, `<capability>`, and `<artifact-id>` are placeholders for project-specific values.
+
+## How to Use IntentLoom
+
+Users do not need to select an Agent or invoke each Skill manually. Every request enters through the Intent Agent, then the Workflow routes it to the responsible Agent Package. IntentLoom determines the next step from the current Artifact and Workflow state, and asks for confirmation whenever business judgment is required.
+
+A complete delivery usually follows these stages:
+
+| Stage | What you do | What IntentLoom does | Result |
+| --- | --- | --- | --- |
+| 1. Describe the goal | Explain the goal, constraints, existing files, and technical preferences in natural language | Preserve the original input and identify missing information | User Intent |
+| 2. Confirm the requirement | Answer questions that affect scope or acceptance outcomes | Turn natural language into a complete, unambiguous requirement | Intent Specification |
+| 3. Confirm business rules | Confirm business goals, scope, rules, and acceptance criteria | Produce a business specification without domain models or technical solutions | Business Specification |
+| 4. Review technical design | Confirm Context boundaries, key designs, and technology choices | Produce domain and technology designs without writing code | Technical Specification |
+| 5. Run delivery | Decide whether implementation should begin and resolve design changes when needed | Write tests, implement behavior, refactor, and validate | Context Implementation |
+| 6. Verify the application | Check that the application behaves as expected | Assemble Contexts, build, and verify a runnable application | Deployable Application |
+| 7. Accept delivery | Review the final result or address failed checks | Audit Trace, Evidence, ADRs, RFCs, and all Gates | Delivery Record |
+
+If a stage reveals missing information, a design conflict, or a failed validation, the Workflow pauses or returns to an allowed stage. It does not progress by changing requirements, weakening tests, or overwriting historical Artifacts.
+
+## How the Delivery Stage Works
+
+After the technical design is confirmed, IntentLoom enters a verifiable and reversible delivery process:
+
+1. **Planning**: Break the Technical Specification into the smallest verifiable implementation plan.
+2. **Test Design**: Design test scenarios for every Business Requirement.
+3. **RED**: Run the tests first and prove that they fail because the target behavior has not been implemented.
+4. **Implementation**: Implement only the behavior within the current plan.
+5. **GREEN**: Run the target tests and necessary regression tests to prove that the implementation satisfies the specification.
+6. **Refactor**: Improve the code structure while preserving behavior.
+7. **Validation**: Verify that specifications, implementation, tests, Contracts, Trace, and Evidence agree.
+
+Users normally do not need to operate these internal stages one by one. They can inspect the Artifacts and Evidence produced at each stage, and can pause, confirm, or request changes whenever human judgment is required.
+
+The final Trace establishes the following bidirectional relationships:
 
 ```text
-Intent Plane
-├── Business Features
-├── Contexts and Domain Design Projections
-├── Experience Surfaces
-├── Delivery Contracts
-└── Decisions and Trace Maps
-
-Runtime Plane
-├── Context implementations
-├── Delivery Units
-├── Platform capabilities
-└── Layered tests
-
-Governance Plane
-├── AI Skills and workflows
-├── Structure and dependency checks
-├── Traceability completeness checks
-└── Drift detection and evolution tooling
+User Intent
+↕
+Business Requirement
+↕
+Use Case / Port
+↕
+Implementation
+↕
+Test
+↕
+Evidence
 ```
 
-Bun Workspace organizes, builds, and verifies code packages. It is neither a domain boundary nor an owner of business semantics.
-
-## Workflow
-
-```mermaid
-flowchart TD
-    A(["A person describes a Business Feature"])
-    B["AI extracts goals, rules, outcomes, and examples"]
-    C["AI checks existing terminology, rules, and Contexts"]
-    D{"Are there ambiguities, conflicts, or missing answers?"}
-    E["AI presents Open Questions and candidate options"]
-    F(["A person supplies and confirms business answers"])
-    G["AI proposes Context and domain-design changes"]
-    H(["A person confirms terminology, ownership, boundaries, and channel differences"])
-    I["Generate governed design, experience, and contract projections"]
-    J["Generate Context, Experience, and Contract tests"]
-    K["Implement the smallest Vertical Slice"]
-    L["Run acceptance, regression, type, and boundary checks"]
-    M["Maintain Feature → Projection → Test → Implementation traceability"]
-
-    A --> B --> C --> D
-    D -- Yes --> E --> F --> B
-    D -- No --> G --> H --> I --> J --> K --> L --> M
-
-    classDef human fill:#fff2cc,stroke:#b8860b,color:#332600,stroke-width:2px;
-    classDef ai fill:#d9eaff,stroke:#3266a8,color:#102a43,stroke-width:2px;
-    classDef decision fill:#f3e5f5,stroke:#7b1fa2,color:#311b45,stroke-width:2px;
-
-    class A,F,H human;
-    class B,C,E,G,I,J,K,L,M ai;
-    class D decision;
-```
-
-When the same Business Feature is delivered through multiple channels, its shared business rules are defined only once:
-
-```text
-Business Feature: Authenticate User
-├── Experience Surface: Customer Web login experience
-├── Experience Surface: Customer Mobile login experience
-└── Delivery Contract: Authentication HTTP Contract
-```
-
-If a channel difference changes a business rule or business outcome, it must return to the Business Feature or its owning Context for human confirmation. If the difference concerns only interaction, presentation, protocol, or device capabilities, it belongs to an Experience Surface or Delivery Contract.
+This makes it possible to find the implementation and tests for a business requirement, or to trace a code change back to the requirement, design decision, and user input that caused it.
 
 ## What IntentLoom Is Not
 
@@ -141,10 +134,9 @@ IntentLoom connects and governs three related areas:
 
 The project is defining the following V1 foundations:
 
-- The directory structure and artifact formats of the Intent Plane;
-- Precise boundaries between Business Features, Contexts, Experience Surfaces, and Delivery Units;
+- The four-layer Agent, Skill, Workflow, and Governance architecture;
+- Schema-validated Artifact formats and runtime persistence;
+- Precise boundaries between Apps, Contexts, Runtime components, and reusable Packages;
 - Bun Workspace code organization and dependency direction;
 - Stable identifiers and traceability formats for Features, Rules, Scenarios, Contracts, Tests, and Implementation;
-- IntentLoom Skills, CLI, Doctor, and evolution workflows.
-
-See [`PROJECT_CORE.md`](.temp/PROJECT_CORE.md) for the current core-concept draft.
+- IntentLoom Skills, CLI, governance gates, and lifecycle workflows.

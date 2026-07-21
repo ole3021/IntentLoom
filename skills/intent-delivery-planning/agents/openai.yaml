@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Delivery Planning"
+  short_description: "Plan the smallest reversible delivery slices"
+  default_prompt: "Use $intent-delivery-planning to create a Delivery Plan from the confirmed Technical Specification."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Delivery GREEN"
+  short_description: "Run target and regression checks for GREEN evidence"
+  default_prompt: "Use $intent-delivery-green to verify the implementation change set against its Test Specification."

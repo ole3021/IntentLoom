@@ -1,0 +1,41 @@
+# Test Design maps Technical Specification requirements to executable scenarios.
+# It describes tests and traceability; RED creates or changes the actual test files.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-test-specification-id
+  type: test-specification
+  version: 1
+  status: draft
+sections:
+  scenario:
+    - id: scenario-001
+      text: 在这里填写一个可执行的测试场景。
+      attributes:
+        sourceStatementIds: [acceptance-001, use-case-001]
+        level: replace-with-unit-integration-or-acceptance
+
+  precondition:
+    - id: precondition-001
+      text: 在这里填写场景成立前必须具备的状态；没有前置条件时删除整个 precondition section。
+      attributes:
+        sourceStatementIds: [scenario-001]
+
+  action:
+    - id: action-001
+      text: 在这里填写测试执行的行为或刺激。
+      attributes:
+        sourceStatementIds: [scenario-001]
+
+  expected-result:
+    - id: expected-result-001
+      text: 在这里填写可观察且不可弱化的期望结果。
+      attributes:
+        sourceStatementIds: [acceptance-001, scenario-001]
+
+  coverage:
+    - id: coverage-001
+      text: 在这里填写该测试覆盖的 Requirement、Use Case、Contract 或失败分支。
+      attributes:
+        sourceStatementIds: [scenario-001]
+        targetRefs: [replace-with-traceable-target-ref]

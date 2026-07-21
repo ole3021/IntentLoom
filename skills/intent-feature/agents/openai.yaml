@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Feature"
+  short_description: "Derive a business-only specification from intent"
+  default_prompt: "Use $intent-feature to transform the confirmed Intent Specification into a Business Specification."

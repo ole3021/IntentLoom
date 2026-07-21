@@ -1,0 +1,34 @@
+apiVersion: intentloom.dev/v1
+kind: Agent
+metadata:
+  name: review-agent
+  version: 1.0.0
+  description: Perform independent architecture, specification, contract, and traceability reviews without changing reviewed work.
+role:
+  identity: identity.md
+instructions:
+  - instructions.md
+constraints:
+  - ../shared/constraints/core.md
+  - constraints.md
+examples:
+  - examples.md
+knowledge:
+  - ../shared/glossary/intentloom.md
+capabilities:
+  - review.specification
+  - review.architecture
+  - review.contract
+  - review.traceability
+skills: []
+artifacts:
+  consumes:
+    - intent-specification
+    - business-specification
+    - technical-specification
+    - context-implementation
+    - deployable-application
+    - trace
+    - evidence
+  produces:
+    - validation-result

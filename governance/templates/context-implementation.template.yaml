@@ -1,0 +1,59 @@
+# Delivery Validation produces the verified implementation projection for one or
+# more Contexts. It references repository files; it does not copy source code.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-context-implementation-id
+  type: context-implementation
+  version: 1
+  status: draft
+sections:
+  context:
+    - id: context-001
+      text: 在这里填写实现所属的 Context 及其业务所有权。
+      attributes:
+        sourceStatementIds: [context-001]
+
+  capability:
+    - id: capability-001
+      text: 在这里填写本次实现交付的业务能力。
+      attributes:
+        sourceStatementIds: [use-case-001]
+
+  implementation:
+    - id: implementation-001
+      text: 在这里填写已实现的 Use Case、Domain 行为或 Adapter。
+      attributes:
+        sourceStatementIds: [requirement-001, refactor-001]
+
+  file:
+    - id: file-001
+      text: 在这里填写组成 Context Implementation 的仓库文件。
+      attributes:
+        path: replace-with-repository-relative-path
+        digest: replace-with-file-digest
+
+  contract:
+    - id: contract-001
+      text: 在这里填写实现或验证的 Contract；没有 Contract 时删除整个 contract section。
+      attributes:
+        sourceStatementIds: [contract-001]
+
+  test:
+    - id: test-001
+      text: 在这里填写实现对应的测试文件和场景。
+      attributes:
+        sourceStatementIds: [scenario-001]
+        evidenceRefs: [replace-with-green-evidence-ref]
+
+  dependency:
+    - id: dependency-001
+      text: 在这里填写 Context 的外部依赖及其 Port/Adapter 边界；没有依赖时删除整个 dependency section。
+      attributes:
+        sourceStatementIds: [port-001]
+
+  validation:
+    - id: validation-001
+      text: 在这里填写确认该实现满足 Technical Specification 的 Validation Result。
+      attributes:
+        validationResultRef: replace-with-validation-result-ref

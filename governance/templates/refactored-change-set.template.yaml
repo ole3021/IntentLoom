@@ -1,0 +1,35 @@
+# Refactor may improve structure only after valid GREEN Evidence. Observable
+# behavior, business meaning, contracts, and acceptance outcomes must remain unchanged.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-refactored-change-set-id
+  type: refactored-change-set
+  version: 1
+  status: draft
+sections:
+  refactor:
+    - id: refactor-001
+      text: 在这里填写结构改进及其动机。
+      attributes:
+        sourceStatementIds: [change-001]
+
+  file:
+    - id: file-001
+      text: 在这里填写 Refactor 影响的文件。
+      attributes:
+        path: replace-with-repository-relative-path
+        operation: replace-with-created-modified-or-deleted
+
+  invariant:
+    - id: invariant-001
+      text: 在这里填写 Refactor 前后必须保持不变的行为、Contract 和业务语义。
+      attributes:
+        sourceStatementIds: [acceptance-001, contract-001]
+
+  verification:
+    - id: verification-001
+      text: 在这里填写证明 Refactor 未改变行为的命令和结果。
+      attributes:
+        sourceStatementIds: [result-001, regression-001]
+        evidenceRefs: [replace-with-green-evidence-ref]

@@ -1,14 +1,13 @@
 {
   "name": "intentloom",
-  "module": "index.ts",
   "type": "module",
   "private": true,
   "workspaces": [
-    "deliveries/*",
+    "apps/*",
+    "runtime",
+    "runtime/*",
     "contexts/*",
-    "packages/*",
-    "platform/*",
-    "tooling/*"
+    "packages/*"
   ],
   "scripts": {
     "check": "bun run --workspaces --if-present check",

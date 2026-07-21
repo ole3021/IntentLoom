@@ -1,0 +1,132 @@
+apiVersion: intentloom.dev/v1
+kind: Workflow
+metadata:
+  name: delivery
+  version: 1.0.0
+  description: Execute the CORE delivery lifecycle from a confirmed Technical Specification to Context Implementation, Trace, and Evidence.
+spec:
+  inputs:
+    technicalSpecification:
+      artifact: technical-specification
+      required: true
+  outputs:
+    contextImplementation:
+      artifact: context-implementation
+    trace:
+      artifact: trace
+    evidence:
+      artifact: evidence
+  stages:
+    - id: planning
+      name: Planning
+      agent: planning-agent
+      consumes:
+        technicalSpecification:
+          from: workflow.inputs.technicalSpecification
+      produces:
+        deliveryPlan:
+          artifact: delivery-plan
+      next: test-design
+
+    - id: test-design
+      name: Test Design
+      agent: delivery-agent
+      consumes:
+        technicalSpecification:
+          from: workflow.inputs.technicalSpecification
+        deliveryPlan:
+          from: stages.planning.outputs.deliveryPlan
+      produces:
+        testSpecification:
+          artifact: test-specification
+      next: red
+
+    - id: red
+      name: RED
+      agent: delivery-agent
+      consumes:
+        testSpecification:
+          from: stages.test-design.outputs.testSpecification
+      produces:
+        redEvidence:
+          artifact: red-evidence
+      next: implementation
+
+    - id: implementation
+      name: Implementation
+      agent: delivery-agent
+      consumes:
+        technicalSpecification:
+          from: workflow.inputs.technicalSpecification
+        deliveryPlan:
+          from: stages.planning.outputs.deliveryPlan
+        testSpecification:
+          from: stages.test-design.outputs.testSpecification
+        redEvidence:
+          from: stages.red.outputs.redEvidence
+      produces:
+        implementationChangeSet:
+          artifact: implementation-change-set
+      next: green
+
+    - id: green
+      name: GREEN
+      agent: delivery-agent
+      consumes:
+        testSpecification:
+          from: stages.test-design.outputs.testSpecification
+        implementationChangeSet:
+          from: stages.implementation.outputs.implementationChangeSet
+      produces:
+        greenEvidence:
+          artifact: green-evidence
+      next: refactor
+
+    - id: refactor
+      name: Refactor
+      agent: delivery-agent
+      consumes:
+        implementationChangeSet:
+          from: stages.implementation.outputs.implementationChangeSet
+        greenEvidence:
+          from: stages.green.outputs.greenEvidence
+      produces:
+        refactoredChangeSet:
+          artifact: refactored-change-set
+      next: validation
+
+    - id: validation
+      name: Validation
+      agent: delivery-agent
+      consumes:
+        technicalSpecification:
+          from: workflow.inputs.technicalSpecification
+        deliveryPlan:
+          from: stages.planning.outputs.deliveryPlan
+        testSpecification:
+          from: stages.test-design.outputs.testSpecification
+        redEvidence:
+          from: stages.red.outputs.redEvidence
+        refactoredChangeSet:
+          from: stages.refactor.outputs.refactoredChangeSet
+        greenEvidence:
+          from: stages.green.outputs.greenEvidence
+      produces:
+        contextImplementation:
+          artifact: context-implementation
+        trace:
+          artifact: trace
+        evidence:
+          artifact: evidence
+      next: completed
+
+  terminalStates:
+    - id: completed
+      type: success
+      outputs:
+        contextImplementation:
+          from: stages.validation.outputs.contextImplementation
+        trace:
+          from: stages.validation.outputs.trace
+        evidence:
+          from: stages.validation.outputs.evidence

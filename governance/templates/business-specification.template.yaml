@@ -1,0 +1,58 @@
+# Business Design produces this Artifact from a confirmed Intent Specification.
+# Describe business meaning only. Do not introduce domain models, architecture,
+# frameworks, databases, deployment choices, or implementation details.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-business-specification-id
+  type: business-specification
+  version: 1
+  status: draft
+sections:
+  goal:
+    - id: goal-001
+      text: 在这里填写业务需要达成的结果。
+      attributes:
+        sourceStatementIds: [goal-001]
+
+  scope:
+    - id: scope-001
+      text: 在这里填写本业务能力包含的范围。
+      attributes:
+        sourceStatementIds: [scope-001]
+
+  exclusion:
+    - id: exclusion-001
+      text: 在这里填写明确不包含的业务范围；没有排除项时删除整个 exclusion section。
+      attributes:
+        sourceStatementIds: [exclusion-001]
+
+  actor:
+    - id: actor-001
+      text: 在这里填写参与此业务能力的角色；不适用时删除整个 actor section。
+      attributes:
+        sourceStatementIds: [actor-001]
+
+  application:
+    - id: application-001
+      text: 在这里填写涉及的应用或交付入口；不适用时删除整个 application section。
+      attributes:
+        sourceStatementIds: [scope-001]
+
+  business-rule:
+    - id: business-rule-001
+      text: 在这里填写必须始终成立的业务规则。
+      attributes:
+        sourceStatementIds: [constraint-001]
+
+  constraint:
+    - id: constraint-001
+      text: 在这里填写业务层约束；没有约束时删除整个 constraint section。
+      attributes:
+        sourceStatementIds: [constraint-001]
+
+  acceptance:
+    - id: acceptance-001
+      text: 在这里填写可观察的业务验收结果。
+      attributes:
+        sourceStatementIds: [acceptance-001]

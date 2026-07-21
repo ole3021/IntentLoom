@@ -1,0 +1,15 @@
+# Copy this file and replace the placeholder metadata and request text.
+# User Intent preserves the user's natural language verbatim. Do not split it
+# into goals, constraints, acceptance criteria, or design decisions here.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-user-intent-id
+  type: user-intent
+  version: 1
+  status: draft
+sections:
+  request:
+    - id: request-001
+      text: |-
+        在这里原样记录用户的自然语言描述。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Assembly"
+  short_description: "Assemble validated contexts into a runnable application"
+  default_prompt: "Use $intent-assembly to assemble and verify a Deployable Application."

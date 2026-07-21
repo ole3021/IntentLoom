@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Delivery Test Design"
+  short_description: "Map approved design to executable test scenarios"
+  default_prompt: "Use $intent-delivery-test-design to create a Test Specification for the approved delivery plan."

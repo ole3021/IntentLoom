@@ -1,0 +1,37 @@
+apiVersion: intentloom.dev/v1
+kind: Agent
+metadata:
+  name: auditor-agent
+  version: 1.0.0
+  description: Independently audit Evidence, Trace, Governance, and final delivery readiness.
+role:
+  identity: identity.md
+instructions:
+  - instructions.md
+constraints:
+  - ../shared/constraints/core.md
+  - constraints.md
+examples:
+  - examples.md
+knowledge:
+  - ../shared/glossary/intentloom.md
+capabilities:
+  - audit.evidence
+  - audit.trace
+  - audit.gates
+  - audit.delivery
+skills:
+  - intent-governance
+artifacts:
+  consumes:
+    - intent-specification
+    - business-specification
+    - technical-specification
+    - context-implementation
+    - deployable-application
+    - validation-result
+    - trace
+    - evidence
+  produces:
+    - delivery-record
+    - validation-result

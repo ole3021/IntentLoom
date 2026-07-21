@@ -1,0 +1,30 @@
+apiVersion: intentloom.dev/v1
+kind: Agent
+metadata:
+  name: planning-agent
+  version: 1.0.0
+  description: Turn a confirmed Technical Specification into the smallest reversible and verifiable Delivery Plan.
+role:
+  identity: identity.md
+instructions:
+  - instructions.md
+constraints:
+  - ../shared/constraints/core.md
+  - constraints.md
+examples:
+  - examples.md
+knowledge:
+  - ../shared/glossary/intentloom.md
+capabilities:
+  - delivery.plan
+  - delivery.map-impact
+  - delivery.plan-rollback
+  - delivery.plan-validation
+skills:
+  - intent-delivery-planning
+artifacts:
+  consumes:
+    - technical-specification
+  produces:
+    - delivery-plan
+    - validation-result

@@ -1,0 +1,54 @@
+apiVersion: intentloom.dev/v1
+kind: Agent
+metadata:
+  name: delivery-agent
+  version: 1.0.0
+  description: Coordinate traceable test-first implementation, validation, and application assembly for an approved design.
+role:
+  identity: identity.md
+instructions:
+  - instructions.md
+constraints:
+  - ../shared/constraints/core.md
+  - constraints.md
+examples:
+  - examples.md
+knowledge:
+  - ../shared/glossary/intentloom.md
+capabilities:
+  - delivery.design-tests
+  - delivery.establish-red
+  - delivery.implement
+  - delivery.establish-green
+  - delivery.refactor
+  - delivery.validate
+  - application.assemble
+skills:
+  - intent-delivery-test-design
+  - intent-delivery-red
+  - intent-delivery-implementation
+  - intent-delivery-green
+  - intent-delivery-refactor
+  - intent-delivery-validation
+  - intent-assembly
+artifacts:
+  consumes:
+    - technical-specification
+    - delivery-plan
+    - test-specification
+    - red-evidence
+    - implementation-change-set
+    - green-evidence
+    - refactored-change-set
+    - context-implementation
+  produces:
+    - test-specification
+    - red-evidence
+    - implementation-change-set
+    - green-evidence
+    - refactored-change-set
+    - validation-result
+    - context-implementation
+    - trace
+    - evidence
+    - deployable-application

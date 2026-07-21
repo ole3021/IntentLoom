@@ -1,0 +1,41 @@
+# RED records that approved tests fail for the expected reason before the target
+# behavior is implemented. Unrelated infrastructure or regression failures do
+# not count as valid RED evidence.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-red-evidence-id
+  type: red-evidence
+  version: 1
+  status: draft
+sections:
+  subject:
+    - id: subject-001
+      text: 在这里填写被验证的测试场景和目标行为。
+      attributes:
+        sourceStatementIds: [scenario-001]
+
+  command:
+    - id: command-001
+      text: 在这里填写用于建立 RED 状态的精确命令。
+      attributes:
+        workingDirectory: replace-with-working-directory
+
+  expected-failure:
+    - id: expected-failure-001
+      text: 在这里填写目标行为尚未实现时应出现的失败。
+      attributes:
+        sourceStatementIds: [expected-result-001]
+
+  observation:
+    - id: observation-001
+      text: 在这里填写实际观察到的失败及其与期望失败的对应关系。
+      attributes:
+        exitCode: replace-with-exit-code
+        digest: replace-with-output-digest
+
+  result:
+    - id: result-001
+      text: 在这里填写 RED 是否有效，以及是否存在无关失败。
+      attributes:
+        outcome: replace-with-passed-failed-or-inconclusive

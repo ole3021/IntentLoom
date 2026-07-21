@@ -1,0 +1,35 @@
+{
+  "name": "@intentloom/cli",
+  "version": "0.1.0-alpha.0",
+  "description": "The command-line interface for IntentLoom.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "intentloom": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun build ./src/cli.ts --outdir ./dist --target node --format esm",
+    "check": "bun run typecheck && bun test && bun run build",
+    "test": "bun test",
+    "typecheck": "bun run tsc --project tsconfig.json --noEmit",
+    "prepack": "bun run check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ole3021/IntentLoom.git",
+    "directory": "apps/cli"
+  },
+  "homepage": "https://github.com/ole3021/IntentLoom#readme",
+  "bugs": {
+    "url": "https://github.com/ole3021/IntentLoom/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

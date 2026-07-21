@@ -1,0 +1,75 @@
+# Intent Capture produces this Artifact from a User Intent.
+# Keep it technology-aware only where the user declared a technical preference;
+# do not introduce business design, domain models, architecture, or implementation.
+# Remove unused optional sections. Resolve and remove every question before
+# changing metadata.status from draft to confirmed.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-intent-specification-id
+  type: intent-specification
+  version: 1
+  status: draft
+sections:
+  # Required: what outcome the user wants.
+  goal:
+    - id: goal-001
+      text: 在这里填写需要达成的目标。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Optional: who initiates or benefits from the requested outcome.
+  actor:
+    - id: actor-001
+      text: 在这里填写参与者；不适用时删除整个 actor section。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Required: what is included in this intent.
+  scope:
+    - id: scope-001
+      text: 在这里填写明确包含的范围。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Optional: what is explicitly not part of this intent.
+  exclusion:
+    - id: exclusion-001
+      text: 在这里填写明确排除的范围；没有排除项时删除整个 exclusion section。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Optional: limits stated or confirmed by the user.
+  constraint:
+    - id: constraint-001
+      text: 在这里填写用户声明或确认的约束；没有约束时删除整个 constraint section。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Optional: facts treated as true for this intent.
+  assumption:
+    - id: assumption-001
+      text: 在这里填写已确认的假设；没有假设时删除整个 assumption section。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Optional: preserve preferences explicitly declared by the user.
+  technical-preference:
+    - id: technical-preference-001
+      text: 在这里填写用户明确声明的技术偏好；没有偏好时删除整个 technical-preference section。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Required: observable outcomes that determine whether the intent is met.
+  acceptance:
+    - id: acceptance-001
+      text: 在这里填写可观察、可判断的验收结果。
+      attributes:
+        sourceStatementIds: [request-001]
+
+  # Draft only: unresolved ambiguities that affect scope or acceptance.
+  question:
+    - id: question-001
+      text: 在这里填写尚未解决的问题；确认 Intent Specification 前必须解决并删除此 section。
+      attributes:
+        sourceStatementIds: [request-001]

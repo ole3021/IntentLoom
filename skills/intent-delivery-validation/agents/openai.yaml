@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Delivery Validation"
+  short_description: "Validate delivery lineage and produce traceable outputs"
+  default_prompt: "Use $intent-delivery-validation to validate the complete delivery artifact set."

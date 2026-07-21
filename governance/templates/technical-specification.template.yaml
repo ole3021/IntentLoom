@@ -1,0 +1,89 @@
+# Technical Design produces this Artifact from a confirmed Business
+# Specification while respecting declared technical preferences from Intent
+# Specification. It contains design, but no implementation code.
+apiVersion: intentloom.dev/v1
+kind: Artifact
+metadata:
+  id: replace-with-technical-specification-id
+  type: technical-specification
+  version: 1
+  status: draft
+sections:
+  domain-design:
+    - id: domain-design-001
+      text: 在这里概述不绑定具体技术的 Context、领域模型、Use Case、Port、Event 和 Contract 设计。
+      attributes:
+        includesStatementIds: [context-001, domain-model-001, use-case-001, port-001, event-001, contract-001]
+
+  technology-design:
+    - id: technology-design-001
+      text: 在这里概述架构映射、Runtime、框架、数据存储和部署等物理设计。
+      attributes:
+        includesStatementIds: [architecture-001, technology-001, data-store-001, deployment-001]
+
+  context:
+    - id: context-001
+      text: 在这里填写业务语义、规则和决定所属的 Context 边界。
+      attributes:
+        sourceStatementIds: [goal-001, business-rule-001]
+
+  domain-model:
+    - id: domain-model-001
+      text: 在这里填写领域概念、职责、不变量及关系。
+      attributes:
+        sourceStatementIds: [business-rule-001]
+
+  use-case:
+    - id: use-case-001
+      text: 在这里填写应用用例及其输入、结果和业务失败。
+      attributes:
+        sourceStatementIds: [goal-001, acceptance-001]
+
+  port:
+    - id: port-001
+      text: 在这里填写用例需要的 inbound 或 outbound port；没有 port 时删除整个 port section。
+      attributes:
+        sourceStatementIds: [use-case-001]
+
+  event:
+    - id: event-001
+      text: 在这里填写需要发布或处理的领域事件；没有事件时删除整个 event section。
+      attributes:
+        sourceStatementIds: [business-rule-001]
+
+  contract:
+    - id: contract-001
+      text: 在这里填写 API、Event、CLI、MCP 或 Port contract。
+      attributes:
+        sourceStatementIds: [use-case-001]
+
+  architecture:
+    - id: architecture-001
+      text: 在这里填写 Context、Application、Adapter 和依赖方向的设计。
+      attributes:
+        sourceStatementIds: [context-001, use-case-001]
+
+  technology:
+    - id: technology-001
+      text: 在这里填写运行时、框架和关键库选择，并说明与用户技术偏好的关系。
+      attributes:
+        sourceStatementIds: [technical-preference-001]
+
+  data-store:
+    - id: data-store-001
+      text: 在这里填写数据存储和一致性设计；不需要持久化时删除整个 data-store section。
+      attributes:
+        sourceStatementIds: [business-rule-001]
+
+  deployment:
+    - id: deployment-001
+      text: 在这里填写部署、运行和外部集成形态；不适用时删除整个 deployment section。
+      attributes:
+        sourceStatementIds: [application-001]
+
+  decision:
+    - id: decision-001
+      text: 在这里填写需要长期保留原因的设计决定，并在 attributes 中关联 ADR/RFC。
+      attributes:
+        sourceStatementIds: [architecture-001]
+        decisionRefs: [replace-with-decision-ref]

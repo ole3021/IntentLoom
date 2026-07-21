@@ -1,0 +1,35 @@
+apiVersion: intentloom.dev/v1
+kind: Agent
+metadata:
+  name: design-agent
+  version: 1.0.0
+  description: Coordinate business, domain, contract, workflow, and technology design without implementing code.
+role:
+  identity: identity.md
+instructions:
+  - instructions.md
+constraints:
+  - ../shared/constraints/core.md
+  - constraints.md
+examples:
+  - examples.md
+knowledge:
+  - ../shared/glossary/intentloom.md
+capabilities:
+  - design.business
+  - design.domain
+  - design.contract
+  - design.workflow
+  - design.technology
+  - design.validate
+skills:
+  - intent-feature
+  - intent-ddd
+artifacts:
+  consumes:
+    - intent-specification
+    - business-specification
+  produces:
+    - business-specification
+    - technical-specification
+    - validation-result

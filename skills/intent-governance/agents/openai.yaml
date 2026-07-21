@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Governance"
+  short_description: "Audit delivery evidence and issue the final decision"
+  default_prompt: "Use $intent-governance to audit the fixed delivery snapshot and produce its Delivery Record."

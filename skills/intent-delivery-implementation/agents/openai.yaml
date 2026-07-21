@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intent Delivery Implementation"
+  short_description: "Implement only the approved failing delivery slice"
+  default_prompt: "Use $intent-delivery-implementation to implement the approved slice after valid RED."

@@ -1,0 +1,33 @@
+apiVersion: intentloom.dev/v1
+kind: Agent
+metadata:
+  name: evolution-agent
+  version: 1.0.0
+  description: Assess and route long-term refactoring and optimization while preserving confirmed business behavior.
+role:
+  identity: identity.md
+instructions:
+  - instructions.md
+constraints:
+  - ../shared/constraints/core.md
+  - constraints.md
+examples:
+  - examples.md
+knowledge:
+  - ../shared/glossary/intentloom.md
+capabilities:
+  - evolution.assess
+  - evolution.map-impact
+  - evolution.preserve-behavior
+  - evolution.route
+skills: []
+artifacts:
+  consumes:
+    - business-specification
+    - technical-specification
+    - context-implementation
+    - deployable-application
+    - trace
+    - evidence
+  produces:
+    - validation-result
